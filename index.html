@@ -1,0 +1,434 @@
+<!doctype html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#162633" />
+  <meta name="description" content="Hoď kostkou a nech sudbu vybrat další cestu Jana a Jindřicha." />
+  <title>Rozmar sudby · Mezi přísahou a srdcem</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='2' y='2' width='28' height='28' rx='5' fill='%23e9d6a3' stroke='%23987939' stroke-width='2'/%3E%3Cg fill='%23791816'%3E%3Ccircle cx='10' cy='10' r='2.5'/%3E%3Ccircle cx='22' cy='10' r='2.5'/%3E%3Ccircle cx='16' cy='16' r='2.5'/%3E%3Ccircle cx='10' cy='22' r='2.5'/%3E%3Ccircle cx='22' cy='22' r='2.5'/%3E%3C/g%3E%3C/svg%3E" />
+  <style>
+:root {
+  color-scheme: dark;
+  --ink: #eee5cf;
+  --muted: #c8bda3;
+  --navy: #172a3a;
+  --navy-light: #263c4d;
+  --gold: #d9bd66;
+  --edge: #96743f;
+  --ruby: #861c18;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+body {
+  margin: 0;
+  min-width: 280px;
+  min-height: 100svh;
+  padding: 2rem 1rem 1.4rem;
+  color: var(--ink);
+  background: radial-gradient(ellipse at 50% 35%, #2b3941 0%, #15222b 60%, #101a21 100%);
+  font: 1rem/1.55 Georgia, "Times New Roman", serif;
+}
+
+button, a { -webkit-tap-highlight-color: transparent; }
+button { font: inherit; cursor: pointer; }
+a { color: var(--gold); }
+a:focus-visible, button:focus-visible { outline: 3px solid #fff1c2; outline-offset: 5px; }
+button:disabled { cursor: wait; opacity: 0.72; }
+.chronicle { width: min(100%, 45rem); margin: 0 auto; text-align: center; }
+.book-name { margin: 0 0 1rem; color: #dac99d; font-variant: small-caps; font-size: 1.03rem; letter-spacing: 0.13em; }
+
+.fate-panel {
+  position: relative;
+  padding: 5px;
+  border: 2px solid #b89750;
+  background: linear-gradient(135deg, #d5b767, #70502b 25%, #b18b43 65%, #66451f);
+  box-shadow: 0 20px 65px #0006, 0 0 0 1px #382b18, inset 0 0 0 1px #ecd695;
+}
+.fate-panel::before, .fate-panel::after {
+  content: "✦";
+  position: absolute;
+  top: -12px;
+  color: #e4c976;
+  line-height: 1;
+  font-size: 1.25rem;
+  text-shadow: 0 2px 2px #21170b;
+  pointer-events: none;
+}
+.fate-panel::before { left: -9px; }
+.fate-panel::after { right: -9px; }
+.nameplate { display: flex; border: 1px solid #4a321c; font-size: 0.8125rem; font-weight: bold; letter-spacing: 0.1em; text-transform: uppercase; }
+.nameplate span { width: 50%; padding: 0.45rem; }
+.nameplate span:first-child { background: linear-gradient(120deg, #e4d084, #c7a959); color: #392816; }
+.nameplate span:last-child { background: #681714; color: #eddaad; border-left: 2px solid #a78340; }
+.fate-heading {
+  padding: 1.35rem 1rem 1.45rem;
+  border: 1px solid #4f2918;
+  border-bottom: 4px double #c4a253;
+  background-color: var(--ruby);
+  background-image: repeating-linear-gradient(45deg, #ffffff04 0px, #ffffff04 2px, transparent 2px, transparent 9px), radial-gradient(ellipse at 50% 0, #b435214d, transparent 80%);
+  text-shadow: 0 2px 3px #390805;
+}
+.ornament { margin: 0 0 0.3rem; color: var(--gold); font-size: 1rem; letter-spacing: 0.35em; }
+.eyebrow { margin: 0; color: #e5cb85; font-size: 0.8125rem; font-weight: bold; letter-spacing: 0.17em; text-transform: uppercase; }
+h1 { margin: 0.3rem 0 0.4rem; font-size: clamp(1.9rem, 6vw, 2.65rem); font-weight: normal; font-variant: small-caps; letter-spacing: 0.025em; line-height: 1.2; }
+.fate-heading > p:last-child { margin: 0; color: #eddfbd; font-size: 1rem; }
+.fate-body {
+  overflow: hidden;
+  padding: 1.5rem 2rem 1.2rem;
+  border: 1px solid #403724;
+  background-color: var(--navy);
+  background-image: radial-gradient(ellipse at 50% 25%, #3b566840, transparent 65%);
+}
+.instruction { min-height: 1.55em; margin: 0; color: #ddd0ae; font-size: 1rem; }
+.dice-stage { position: relative; display: grid; place-items: center; height: 11rem; margin: 0.2rem 0 0.5rem; }
+.dice-stage::before { content: ""; position: absolute; width: 14rem; height: 4rem; bottom: 0.8rem; border: 1px solid #a9873936; border-radius: 50%; box-shadow: 0 0 0 9px #182a3800, 0 0 0 10px #a9873917; }
+.dice-shadow { position: absolute; width: 6.7rem; height: 1.8rem; bottom: 1.4rem; border-radius: 50%; background: #040c12; filter: blur(10px); opacity: 0.75; }
+.dice-perspective { perspective: 650px; width: 5.4rem; height: 5.4rem; transform: translateY(-0.5rem); }
+.die { position: relative; width: 100%; height: 100%; transform-style: preserve-3d; transform: rotateX(-19deg) rotateY(-28deg) rotateZ(-5deg); }
+.die-face {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(3, 1fr);
+  padding: 0.75rem;
+  border: 2px solid #a8884b;
+  border-radius: 0.55rem;
+  background-color: #e8d5a7;
+  background-image: radial-gradient(ellipse at 20% 10%, #fff4d3, #e6d0a0 62%, #c9ab6e);
+  box-shadow: inset 0 0 0 2px #f9e8bd99, inset 0 0 12px #80572540;
+  backface-visibility: hidden;
+}
+.face-1 { transform: translateZ(2.7rem); }
+.face-2 { transform: rotateY(90deg) translateZ(2.7rem); }
+.face-3 { transform: rotateX(90deg) translateZ(2.7rem); }
+.face-4 { transform: rotateX(-90deg) translateZ(2.7rem); }
+.face-5 { transform: rotateY(-90deg) translateZ(2.7rem); }
+.face-6 { transform: rotateY(180deg) translateZ(2.7rem); }
+.pip { display: block; place-self: center; width: 0.68rem; height: 0.68rem; border-radius: 50%; background: #601914; box-shadow: inset 1px 2px 2px #2b0805, 0 1px 1px #fff0c3; }
+.tl { grid-area: 1 / 1; } .tr { grid-area: 1 / 3; } .ml { grid-area: 2 / 1; }
+.c { grid-area: 2 / 2; } .mr { grid-area: 2 / 3; } .bl { grid-area: 3 / 1; } .br { grid-area: 3 / 3; }
+.gold-button {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1.5rem;
+  min-height: 3.15rem;
+  min-width: min(100%, 16rem);
+  max-width: 100%;
+  padding: 0.65rem 1.4rem;
+  border: 4px double #80602c;
+  border-radius: 0;
+  color: #332412;
+  background: linear-gradient(125deg, #efda8c, #dfc366 65%, #cda94d);
+  box-shadow: inset 0 0 0 1px #f6e49d, 0 3px 7px #0004;
+  font-size: 1.1rem;
+  font-weight: bold;
+  font-variant: small-caps;
+  line-height: 1.3;
+  letter-spacing: 0.045em;
+  text-decoration: none;
+  transition: background 150ms, box-shadow 150ms;
+}
+.gold-button:hover:not(:disabled) { background: #f3d884; box-shadow: inset 0 0 0 1px #fff0b8, 0 3px 16px #e5c87e24; }
+.gold-button:active:not(:disabled) { transform: translateY(1px); }
+.gold-button > span { font-size: 1.6rem; font-weight: normal; line-height: 0.6; }
+.quiet-note { margin: 0.7rem 0 0; color: var(--muted); font-size: 0.875rem; }
+.result { margin-top: -0.15rem; }
+.result .eyebrow { font-size: 0.875rem; }
+.result h2 { margin: 0.1rem 0 0.35rem; color: #f4e5bc; font-size: 1.9rem; font-weight: normal; font-variant: small-caps; line-height: 1.3; }
+.result-description { margin: 0 auto 1.25rem; max-width: 32rem; color: #dacdad; }
+.text-button { display: block; margin: 0.65rem auto 0; min-height: 2.75rem; padding: 0.5rem 1rem; color: #cabb99; border: 0; background: transparent; font-size: 0.875rem; text-decoration: underline; text-underline-offset: 4px; }
+.text-button:hover { color: #f3e4bb; }
+.manual-route { max-width: 30rem; margin: 1rem auto 0; padding: 0.8rem 1rem; color: #f4e3b5; border: 1px solid #907746; background: #263c4d; }
+.route-key { display: flex; justify-content: center; align-items: center; gap: 1.5rem; margin-top: 1.1rem; padding-top: 1rem; border-top: 1px solid #a788424d; color: #b5ad98; }
+.route-key p { flex: 1; max-width: 12rem; margin: 0; padding: 0.3rem; font-size: 0.875rem; }
+.route-numbers { display: block; color: #d9be77; font-size: 1rem; letter-spacing: 0.1em; margin-bottom: 0.12rem; }
+.key-divider { color: #ac8b4b; font-size: 0.875rem; }
+.route-key .selected { color: #f9ebc7; background: #d9bd6612; box-shadow: inset 0 -2px #d9bd66; }
+.panel-footer { padding: 0.7rem; border-top: 4px double #b18b43; color: #e7d39b; background: #6f1815; font-size: 0.875rem; }
+.return-link { display: inline-block; margin-top: 1rem; padding: 0.6rem; font-size: 0.9375rem; text-decoration: none; }
+.return-link:hover { text-decoration: underline; }
+.site-note { margin: 1rem 0 0; color: #b0a58c; font-size: 0.8125rem; }
+.error-note { margin: 1rem 0; padding: 0.75rem; border: 1px solid #c99170; color: #f2c7a8; }
+@media (max-width: 480px) {
+  body { padding: 1.1rem 0.7rem; }
+  .book-name { font-size: 0.875rem; letter-spacing: 0.06em; }
+  .fate-heading { padding: 1rem 0.7rem; }
+  .fate-body { padding: 1.2rem 0.8rem 1rem; }
+  .dice-stage { height: 10rem; }
+  .route-key { gap: 0.35rem; }
+  .route-numbers { font-size: 0.9375rem; letter-spacing: 0.025em; }
+  .gold-button { width: 100%; padding-right: 0.7rem; padding-left: 0.7rem; gap: 0.7rem; }
+  .nameplate { font-size: 0.75rem; letter-spacing: 0.04em; }
+  .panel-footer { font-size: 0.8125rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
+}
+</style>
+</head>
+<body>
+  <main class="chronicle">
+    <p class="book-name">Mezi přísahou a srdcem</p>
+
+    <section class="fate-panel" aria-labelledby="page-title">
+      <div class="nameplate" aria-hidden="true">
+        <span>Jan Ptáček</span>
+        <span>Jindřich</span>
+      </div>
+
+      <header class="fate-heading">
+        <p class="ornament" aria-hidden="true">✦ &nbsp; ❧ &nbsp; ✦</p>
+        <p class="eyebrow">Rozmar sudby</p>
+        <h1 id="page-title">Kostky jsou vrženy</h1>
+        <p id="scene-question">Ne všechno mají Jan s Jindrou ve svých rukou.</p>
+      </header>
+
+      <div class="fate-body">
+        <p class="instruction" id="instruction">Hoď kostkou a odhal další cestu.</p>
+
+        <div class="dice-stage" aria-hidden="true">
+          <div class="dice-shadow"></div>
+          <div class="dice-perspective">
+            <div class="die" id="die">
+              <div class="die-face face-1"><i class="pip c"></i></div>
+              <div class="die-face face-2"><i class="pip tl"></i><i class="pip br"></i></div>
+              <div class="die-face face-3"><i class="pip tl"></i><i class="pip c"></i><i class="pip br"></i></div>
+              <div class="die-face face-4"><i class="pip tl"></i><i class="pip tr"></i><i class="pip bl"></i><i class="pip br"></i></div>
+              <div class="die-face face-5"><i class="pip tl"></i><i class="pip tr"></i><i class="pip c"></i><i class="pip bl"></i><i class="pip br"></i></div>
+              <div class="die-face face-6"><i class="pip tl"></i><i class="pip tr"></i><i class="pip ml"></i><i class="pip mr"></i><i class="pip bl"></i><i class="pip br"></i></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="roll-actions" id="roll-actions">
+          <button class="gold-button" id="roll-button" type="button" disabled>Hodit kostkou <span aria-hidden="true">›</span></button>
+          <p class="quiet-note" id="roll-note">Jeden hod. Dvě možné cesty.</p>
+        </div>
+
+        <div class="result" id="result" hidden>
+          <div class="result-announcement" role="status" aria-live="polite" aria-atomic="true">
+            <p class="eyebrow" id="result-number"></p>
+            <h2 id="result-parity"></h2>
+            <p class="result-description" id="result-description"></p>
+          </div>
+          <a class="gold-button" id="continue-link" hidden>Pokračovat v příběhu <span aria-hidden="true">›</span></a>
+          <p class="manual-route" id="manual-route" hidden></p>
+          <button class="text-button" id="reroll-button" type="button">Hodit znovu</button>
+        </div>
+
+        <p class="error-note" id="error-note" role="alert" hidden></p>
+        <noscript><p class="error-note">Pro hod kostkou zapni JavaScript. Můžeš také hodit vlastní šestistěnnou kostkou a v povídce pokračovat podle lichého nebo sudého čísla.</p></noscript>
+
+        <div class="route-key" aria-label="Možné výsledky hodu">
+          <p id="odd-key"><span class="route-numbers">I · III · V</span><span>Lichá cesta</span></p>
+          <span class="key-divider" aria-hidden="true">✦</span>
+          <p id="even-key"><span class="route-numbers">II · IV · VI</span><span>Sudá cesta</span></p>
+        </div>
+      </div>
+
+      <footer class="panel-footer">✦ &nbsp; Co padne, otevře další list. &nbsp; ✦</footer>
+    </section>
+    <a class="return-link" id="return-link" hidden>‹ &nbsp; Zpět k rozcestí</a>
+    <p class="site-note">Fanouškovský rozcestník pro příběh Jana a Jindřicha</p>
+  </main>
+
+<!-- N A S T A V E N Í — zde doplň odkazy na skutečné kapitoly. -->
+<script>
+/* NASTAVENÍ ROZCESTÍ — texty a odkazy měň jen v tomto souboru. */
+window.KCD_NASTAVENI = {
+  otazka: "Ne všechno mají Jan s Jindrou ve svých rukou.",
+
+  /* Odkaz na kapitolu, ze které čtenář přišel. Prázdný = bez tlačítka zpět. */
+  zpet: "",
+
+  licha: {
+    /* Sem vlož celý odkaz https://archiveofourown.org/works/.../chapters/... */
+    odkaz: "",
+    popis: "Někdo zaklepe na dveře.",
+    kapitola: "Zaklepání"
+  },
+
+  suda: {
+    odkaz: "",
+    popis: "Noc zůstane jen jejich.",
+    kapitola: "Jen jejich noc"
+  }
+};
+
+</script>
+<script>
+/* Samostatná logika hodu. Šest stejně pravděpodobných výsledků. */
+(function (root) {
+  "use strict";
+
+  function hod(cryptoSource) {
+    if (!cryptoSource || typeof cryptoSource.getRandomValues !== "function") {
+      throw new Error("Prohlížeč neposkytuje generátor náhodných čísel.");
+    }
+    const bytes = new Uint8Array(1);
+    /* 252 je násobek šesti. 252–255 se odmítají, aby nevzniklo zkreslení. */
+    do { cryptoSource.getRandomValues(bytes); } while (bytes[0] >= 252);
+    return (bytes[0] % 6) + 1;
+  }
+
+  function vetev(cislo) {
+    if (!Number.isInteger(cislo) || cislo < 1 || cislo > 6) {
+      throw new RangeError("Výsledek musí být celé číslo od 1 do 6.");
+    }
+    return cislo % 2 ? "licha" : "suda";
+  }
+
+  function ao3Odkaz(value) {
+    if (typeof value !== "string" || !value.trim()) return null;
+    try {
+      const url = new URL(value.trim());
+      if (url.protocol !== "https:" || url.hostname !== "archiveofourown.org" || url.port || url.username || url.password) return null;
+      if (!/^\/works\/\d+\/chapters\/\d+\/?$/.test(url.pathname)) return null;
+      return url.href;
+    } catch { return null; }
+  }
+
+  const api = Object.freeze({ hod, vetev, ao3Odkaz });
+  if (typeof module !== "undefined" && module.exports) module.exports = api;
+  else root.KCD_KOSTKA = api;
+})(typeof globalThis !== "undefined" ? globalThis : window);
+
+</script>
+<script>
+(function () {
+  "use strict";
+  const settings = window.KCD_NASTAVENI;
+  const engine = window.KCD_KOSTKA;
+  const die = document.getElementById("die");
+  const rollButton = document.getElementById("roll-button");
+  const rerollButton = document.getElementById("reroll-button");
+  const instruction = document.getElementById("instruction");
+  const result = document.getElementById("result");
+  const continueLink = document.getElementById("continue-link");
+  const manualRoute = document.getElementById("manual-route");
+  const errorNote = document.getElementById("error-note");
+  const rollActions = document.getElementById("roll-actions");
+  const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const roman = ["", "I", "II", "III", "IV", "V", "VI"];
+  const orientations = { 1: [0, 0], 2: [0, -90], 3: [-90, 0], 4: [90, 0], 5: [0, 90], 6: [0, 180] };
+  let rolling = false;
+  let lastResult = null;
+  let currentTransform = "rotateX(-19deg) rotateY(-28deg) rotateZ(-5deg)";
+
+  if (!settings || !engine || !settings.licha || !settings.suda) {
+    errorNote.textContent = "Rozcestí se nepodařilo načíst. Obnov stránku, nebo hoď vlastní kostkou a pokračuj podle výsledku v povídce.";
+    errorNote.hidden = false;
+    return;
+  }
+
+  document.getElementById("scene-question").textContent = settings.otazka;
+  const returnUrl = engine.ao3Odkaz(settings.zpet);
+  if (returnUrl) {
+    const returnLink = document.getElementById("return-link");
+    returnLink.href = returnUrl;
+    returnLink.hidden = false;
+  }
+
+  function showResult(number) {
+    const branch = engine.vetev(number);
+    const route = settings[branch];
+    const url = engine.ao3Odkaz(route.odkaz);
+    document.getElementById("result-number").textContent = "Padlo " + roman[number] + " · " + number;
+    document.getElementById("result-parity").textContent = branch === "licha" ? "Liché číslo" : "Sudé číslo";
+    document.getElementById("result-description").textContent = route.popis;
+    instruction.textContent = "Sudba promluvila.";
+    document.getElementById("odd-key").classList.toggle("selected", branch === "licha");
+    document.getElementById("even-key").classList.toggle("selected", branch === "suda");
+    continueLink.removeAttribute("href");
+    continueLink.hidden = !url;
+    manualRoute.hidden = Boolean(url);
+    if (url) {
+      continueLink.href = url;
+      continueLink.textContent = "Pokračovat: " + route.kapitola + " ›";
+    } else {
+      const parity = branch === "licha" ? "lichou" : "sudou";
+      manualRoute.textContent = "V povídce pokračuj kapitolou „" + route.kapitola + "“ pro " + parity + " cestu. Přímý odkaz zatím není doplněný.";
+    }
+    rollActions.hidden = true;
+    result.hidden = false;
+    rerollButton.disabled = false;
+    lastResult = { cislo: number, vetev: branch, odkaz: url };
+  }
+
+  async function roll() {
+    if (rolling) return { stav: "probiha" };
+    rolling = true;
+    rollButton.disabled = true;
+    rerollButton.disabled = true;
+    errorNote.hidden = true;
+    result.hidden = true;
+    rollActions.hidden = false;
+    rollButton.textContent = "Kostka se kutálí…";
+    instruction.textContent = "Nech ji dopadnout.";
+    document.getElementById("odd-key").classList.remove("selected");
+    document.getElementById("even-key").classList.remove("selected");
+
+    try {
+      const number = engine.hod(window.crypto);
+      const [x, y] = orientations[number];
+      /* Po animaci směřuje příslušná stěna přímo k čtenáři. */
+      const finalTransform = `rotateX(${x}deg) rotateY(${y}deg) rotateZ(0deg)`;
+      if (!motionQuery.matches && typeof die.animate === "function") {
+        const animation = die.animate([
+          { transform: currentTransform, offset: 0 },
+          { transform: "translateY(-35px) rotateX(220deg) rotateY(170deg) rotateZ(40deg)", offset: 0.32 },
+          { transform: "translateY(-10px) rotateX(570deg) rotateY(420deg) rotateZ(-15deg)", offset: 0.7 },
+          { transform: `rotateX(${720 + x}deg) rotateY(${720 + y}deg) rotateZ(0deg)`, offset: 1 }
+        ], { duration: 1800, easing: "cubic-bezier(.2,.65,.3,1)" });
+        const reduceMotion = () => { if (motionQuery.matches) animation.finish(); };
+        motionQuery.addEventListener("change", reduceMotion);
+        try { await animation.finished; } finally { motionQuery.removeEventListener("change", reduceMotion); }
+      }
+      die.style.transform = finalTransform;
+      currentTransform = finalTransform;
+      showResult(number);
+      return { stav: "hotovo", ...lastResult };
+    } catch {
+      errorNote.textContent = "Hod se nepodařil. Zkus to znovu, nebo hoď vlastní šestistěnnou kostkou a pokračuj podle výsledku v povídce.";
+      errorNote.hidden = false;
+      instruction.textContent = "Zkus svěřit další krok kostce.";
+      return { stav: "chyba" };
+    } finally {
+      rolling = false;
+      rollButton.disabled = false;
+      rollButton.innerHTML = 'Hodit kostkou <span aria-hidden="true">›</span>';
+    }
+  }
+
+  rollButton.disabled = false;
+  rollButton.addEventListener("click", roll);
+  rerollButton.addEventListener("click", roll);
+
+  /* Stejný hod lze v podporovaném prohlížeči vyvolat i přes WebMCP. */
+  if (document.modelContext?.registerTool) {
+    try {
+      Promise.resolve(document.modelContext.registerTool({
+        name: "roll_story_die",
+        title: "Hodit příběhovou kostkou",
+        description: "Provede jeden náhodný hod kostkou, ukáže výsledek a vrátí lichou nebo sudou cestu. Na kapitolu nepřechází.",
+        inputSchema: { type: "object", properties: {}, additionalProperties: false },
+        annotations: { readOnlyHint: false, untrustedContentHint: false },
+        execute(input) {
+          if (!input || typeof input !== "object" || Array.isArray(input) || Object.keys(input).length) {
+            throw new TypeError("Tento hod nepřijímá žádné parametry.");
+          }
+          return roll();
+        }
+      })).catch(() => {});
+    } catch { /* Běžné ovládání zůstává dostupné. */ }
+  }
+})();
+
+</script>
+</body>
+</html>
