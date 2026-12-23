@@ -1,265 +1,135 @@
 <!doctype html>
 <html lang="cs">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="theme-color" content="#162633" />
-  <meta name="description" content="Hoď kostkou a nech sudbu vybrat další cestu Jana a Jindřicha." />
-  <title>Rozmar sudby</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='2' y='2' width='28' height='28' rx='5' fill='%23e9d6a3' stroke='%23987939' stroke-width='2'/%3E%3Cg fill='%23791816'%3E%3Ccircle cx='10' cy='10' r='2.5'/%3E%3Ccircle cx='22' cy='10' r='2.5'/%3E%3Ccircle cx='16' cy='16' r='2.5'/%3E%3Ccircle cx='10' cy='22' r='2.5'/%3E%3Ccircle cx='22' cy='22' r='2.5'/%3E%3C/g%3E%3C/svg%3E" />
-  <style>
-:root {
-  color-scheme: dark;
-  --ink: #eee5cf;
-  --muted: #c8bda3;
-  --navy: #172a3a;
-  --navy-light: #263c4d;
-  --gold: #d9bd66;
-  --edge: #96743f;
-  --ruby: #861c18;
+<meta charset="utf-8">
+<!-- UPRAVUJ JEN NÁSLEDUJÍCÍ TŘI ADRESY V UVOZOVKÁCH.
+     licha = 1, 3, 5 (kapitola 2a)     suda = 2, 4, 6 (kapitola 2b)
+     zpet = společné rozcestí (nepovinné, jinak nech prázdné)
+     Vkládej celé adresy kapitol z AO3 včetně https://. -->
+<script type="application/json" id="odkazy">
+{
+  "licha": "https://archiveofourown.org/works/98279156/chapters/263510371",
+  "suda": "https://archiveofourown.org/works/98279156/chapters/263510511#workskin",
+  "zpet": ""
 }
-
-* { box-sizing: border-box; }
-[hidden] { display: none !important; }
-
-body {
-  margin: 0;
-  min-width: 280px;
-  min-height: 100svh;
-  padding: 2rem 1rem 1.4rem;
-  color: var(--ink);
-  background: radial-gradient(ellipse at 50% 35%, #2b3941 0%, #15222b 60%, #101a21 100%);
-  font: 1rem/1.55 Georgia, "Times New Roman", serif;
+</script>
+<!-- KONEC NASTAVENÍ. Zbytek je stejný pro všechny kostky. -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101e29">
+<meta name="description" content="Hoď kostkou a nech sudbu vybrat další cestu Jana a Jindřicha.">
+<title>Rozmar sudby · Kostky jsou vrženy</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='2' y='2' width='28' height='28' rx='5' fill='%23e9d6a3' stroke='%23987939' stroke-width='2'/%3E%3Cg fill='%23791816'%3E%3Ccircle cx='10' cy='10' r='2.5'/%3E%3Ccircle cx='22' cy='10' r='2.5'/%3E%3Ccircle cx='16' cy='16' r='2.5'/%3E%3Ccircle cx='10' cy='22' r='2.5'/%3E%3Ccircle cx='22' cy='22' r='2.5'/%3E%3C/g%3E%3C/svg%3E" />
+<style>
+:root{color-scheme:dark;--ink:#f8ecd0;--gold:#e4c57f;--muted:#c5baa2;--blue:#152b3c}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;display:grid;place-items:center;min-height:100vh;min-height:100svh;padding:24px 18px;font:17px/1.45 Georgia,"Times New Roman",serif;color:var(--ink);background-color:#0e1a23;background-image:repeating-linear-gradient(45deg,#d9bc7610 0 1px,transparent 1px 25px),repeating-linear-gradient(-45deg,#d9bc7608 0 1px,transparent 1px 25px),radial-gradient(ellipse at 50% 40%,#2c4553,#0d1b25 72%);text-align:center}
+button,a{font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+button:focus-visible,a:focus-visible{outline:3px solid #fff3cc;outline-offset:4px}
+button:disabled{cursor:wait}
+.defs{position:absolute;height:0;width:0;pointer-events:none}
+.chronicle{width:min(100%,36rem);min-width:0}
+.frame{padding:7px;position:relative;background:linear-gradient(139deg,#d8bb74,#89602c 26%,#84643a 42%,#ead28a 64%,#815a29 86%,#bd9042);outline:1px solid #211b14;outline-offset:-4px;box-shadow:0 22px 65px #03090da8,0 0 0 2px #563d23,inset 0 0 0 1px #fde9ad}
+.page{border:1px solid #321e15}
+.detail{width:37px;position:absolute;left:8px;top:8px;color:#edce82;pointer-events:none;filter:drop-shadow(0 1px 1px #261409)}
+.detail.tr,.detail.br{left:auto;right:8px;transform:scaleX(-1)}
+.detail.bl,.detail.br{top:auto;bottom:8px;transform:scaleY(-1)}
+.detail.br{transform:scale(-1)}
+.rubric{position:relative;padding:23px 15px 20px;background:radial-gradient(ellipse at top,#ab3425,#831c18 62%,#591716);border-bottom:4px double #d2ae60;text-shadow:0 2px 2px #451308}
+.pattern{position:absolute;inset:0;width:100%;height:100%;color:#ffe59c;opacity:.10;pointer-events:none}
+.eyebrow{display:flex;align-items:center;justify-content:center;gap:12px;color:#f1d695;font-size:.78rem;text-transform:uppercase;letter-spacing:.21em;font-weight:600;position:relative}
+.eyebrow svg{width:min(19%,83px);flex-shrink:1}.eyebrow svg:last-child{transform:scaleX(-1)}
+h1{position:relative;margin:4px 0 0;font-weight:400;font-variant:small-caps;letter-spacing:.032em;font-size:clamp(1.8rem,6.6vw,2.77rem);line-height:1.15}
+.board{background-color:var(--blue);background-image:radial-gradient(ellipse at 50% 36%,#2a4b5c 0,#172d3e 52%,#102331 100%);padding:21px 24px 15px;box-shadow:inset 0 0 40px #07111a55;overflow:hidden}
+p{margin:0}
+#message{font-style:italic;display:flex;align-items:center;justify-content:center;min-height:1.8em;line-height:1.38;color:#ecdebd;text-shadow:0 1px 1px #182128}
+#message.final{font-style:normal;color:#f9e3a9;font-size:1.32em;min-height:1.364em;letter-spacing:.02em}
+.stage{height:clamp(205px,31svh,276px);display:grid;place-items:center;position:relative;margin:0 auto 5px}
+.compass,#cube{position:absolute;width:100%;height:100%;object-fit:contain;pointer-events:none}
+.compass{color:#d7b569}
+#fallback{font-family:Georgia,serif;font-size:115px;line-height:1;color:#ebd5a2}
+.action{display:flex;flex-direction:column;justify-content:flex-start;align-items:center}
+.gold{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:.65em;min-width:min(100%,17.5rem);max-width:100%;min-height:3.34rem;padding:.6rem 1.4rem;line-height:1.2;font-size:1.2rem;font-variant:small-caps;letter-spacing:.035em;text-decoration:none;font-weight:bold;background:linear-gradient(114deg,#cd9e44,#f1d58a 36%,#e8c776 71%,#c09744);color:#32220f;border:1px solid #f3d996;box-shadow:0 4px 9px #0a110faf,inset 0 0 0 2px #8e632c,inset 0 0 0 4px #f7de9a;transition:filter .15s,transform .15s}
+.gold:before,.gold:after{content:"";height:5px;width:5px;position:absolute;left:10px;transform:rotate(45deg);background:#8c6027}
+.gold:after{left:auto;right:10px}
+.gold span{font-size:1.4em;font-weight:400;line-height:1}
+.gold:not(:disabled):hover{filter:brightness(1.1);transform:translateY(-1px)}
+.gold:not(:disabled):active{transform:translateY(1px)}
+#note,.again{color:var(--muted);padding:10px 6px;min-height:42px;font-size:.925rem;line-height:1.45}
+.again,#back{border:none;background:none;text-decoration:underline;text-underline-offset:4px}
+#back{position:relative;display:inline-block;padding:16px 10px 4px;font-size:1rem;color:#decc9e}
+.again:hover,#back:hover{color:#fff3ce}
+#missing{min-height:3.34rem;display:grid;align-items:center;max-width:21em;color:#e3c991;font-size:.95em}
+.key{margin:7px auto 0;max-width:27rem;display:flex;align-items:center;justify-content:center;gap:12px;border-top:1px solid #b696564a;padding-top:10px}
+.key svg{width:16px;flex-shrink:0;color:#ba9b57}
+.pair{flex:1;padding:5px 0 6px;color:#c1bba8;border:1px solid transparent;line-height:1.4}
+.pair b{font-weight:normal;font-size:1.09rem;display:block;color:#e5c478;letter-spacing:.1em}
+.pair span{font-size:.92rem}
+.pair.selected{border-color:#d6b5707a;box-shadow:inset 0 -2px #e6bf6c;background:#c9aa5414;color:#fff4d8}
+.pair.selected b{color:#ffe5a1}
+@media(max-width:480px){
+body{font-size:16px;padding:14px 11px}.rubric{padding:18px 6px 16px}.eyebrow{font-size:.67rem;gap:7px;letter-spacing:.15em}.detail{width:26px}
+.board{padding:14px 11px 11px}.stage{height:clamp(176px,55vw,230px)}.key{gap:4px;margin-top:3px}.pair b{font-size:1rem;letter-spacing:.05em}
+#message,#message.final{min-height:46px}.gold{font-size:1.1rem;width:min(100%,18rem);padding:.55rem 1.12rem}.gold span{display:none}
 }
-
-button, a { -webkit-tap-highlight-color: transparent; }
-button { font: inherit; cursor: pointer; }
-a { color: var(--gold); }
-a:focus-visible, button:focus-visible { outline: 3px solid #fff1c2; outline-offset: 5px; }
-button:disabled { cursor: wait; opacity: 0.72; }
-.chronicle { width: min(100%, 45rem); margin: 0 auto; text-align: center; }
-.book-name { margin: 0 0 1rem; color: #dac99d; font-variant: small-caps; font-size: 1.03rem; letter-spacing: 0.13em; }
-
-.fate-panel {
-  position: relative;
-  padding: 5px;
-  border: 2px solid #b89750;
-  background: linear-gradient(135deg, #d5b767, #70502b 25%, #b18b43 65%, #66451f);
-  box-shadow: 0 20px 65px #0006, 0 0 0 1px #382b18, inset 0 0 0 1px #ecd695;
-}
-.fate-panel::before, .fate-panel::after {
-  content: "✦";
-  position: absolute;
-  top: -12px;
-  color: #e4c976;
-  line-height: 1;
-  font-size: 1.25rem;
-  text-shadow: 0 2px 2px #21170b;
-  pointer-events: none;
-}
-.fate-panel::before { left: -9px; }
-.fate-panel::after { right: -9px; }
-.nameplate { display: flex; border: 1px solid #4a321c; font-size: 0.8125rem; font-weight: bold; letter-spacing: 0.1em; text-transform: uppercase; }
-.nameplate span { width: 50%; padding: 0.45rem; }
-.nameplate span:first-child { background: linear-gradient(120deg, #e4d084, #c7a959); color: #392816; }
-.nameplate span:last-child { background: #681714; color: #eddaad; border-left: 2px solid #a78340; }
-.fate-heading {
-  padding: 1.35rem 1rem 1.45rem;
-  border: 1px solid #4f2918;
-  border-bottom: 4px double #c4a253;
-  background-color: var(--ruby);
-  background-image: repeating-linear-gradient(45deg, #ffffff04 0px, #ffffff04 2px, transparent 2px, transparent 9px), radial-gradient(ellipse at 50% 0, #b435214d, transparent 80%);
-  text-shadow: 0 2px 3px #390805;
-}
-.ornament { margin: 0 0 0.3rem; color: var(--gold); font-size: 1rem; letter-spacing: 0.35em; }
-.eyebrow { margin: 0; color: #e5cb85; font-size: 0.8125rem; font-weight: bold; letter-spacing: 0.17em; text-transform: uppercase; }
-h1 { margin: 0.3rem 0 0.4rem; font-size: clamp(1.9rem, 6vw, 2.65rem); font-weight: normal; font-variant: small-caps; letter-spacing: 0.025em; line-height: 1.2; }
-.fate-heading > p:last-child { margin: 0; color: #eddfbd; font-size: 1rem; }
-.fate-body {
-  overflow: hidden;
-  padding: 1.5rem 2rem 1.2rem;
-  border: 1px solid #403724;
-  background-color: var(--navy);
-  background-image: radial-gradient(ellipse at 50% 25%, #3b566840, transparent 65%);
-}
-.instruction { min-height: 1.55em; margin: 0; color: #ddd0ae; font-size: 1rem; }
-.dice-stage { position: relative; display: grid; place-items: center; height: 11rem; margin: 0.2rem 0 0.5rem; }
-.dice-stage::before { content: ""; position: absolute; width: 14rem; height: 4rem; bottom: 0.8rem; border: 1px solid #a9873936; border-radius: 50%; box-shadow: 0 0 0 9px #182a3800, 0 0 0 10px #a9873917; }
-.dice-shadow { position: absolute; width: 6.7rem; height: 1.8rem; bottom: 1.4rem; border-radius: 50%; background: #040c12; filter: blur(10px); opacity: 0.75; }
-.dice-perspective { perspective: 650px; width: 5.4rem; height: 5.4rem; transform: translateY(-0.5rem); }
-.die { position: relative; width: 100%; height: 100%; transform-style: preserve-3d; transform: rotateX(-19deg) rotateY(-28deg) rotateZ(-5deg); }
-.die-face {
-  position: absolute;
-  inset: 0;
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  grid-template-rows: repeat(3, 1fr);
-  padding: 0.75rem;
-  border: 2px solid #a8884b;
-  border-radius: 0.55rem;
-  background-color: #e8d5a7;
-  background-image: radial-gradient(ellipse at 20% 10%, #fff4d3, #e6d0a0 62%, #c9ab6e);
-  box-shadow: inset 0 0 0 2px #f9e8bd99, inset 0 0 12px #80572540;
-  backface-visibility: hidden;
-}
-.face-1 { transform: translateZ(2.7rem); }
-.face-2 { transform: rotateY(90deg) translateZ(2.7rem); }
-.face-3 { transform: rotateX(90deg) translateZ(2.7rem); }
-.face-4 { transform: rotateX(-90deg) translateZ(2.7rem); }
-.face-5 { transform: rotateY(-90deg) translateZ(2.7rem); }
-.face-6 { transform: rotateY(180deg) translateZ(2.7rem); }
-.pip { display: block; place-self: center; width: 0.68rem; height: 0.68rem; border-radius: 50%; background: #601914; box-shadow: inset 1px 2px 2px #2b0805, 0 1px 1px #fff0c3; }
-.tl { grid-area: 1 / 1; } .tr { grid-area: 1 / 3; } .ml { grid-area: 2 / 1; }
-.c { grid-area: 2 / 2; } .mr { grid-area: 2 / 3; } .bl { grid-area: 3 / 1; } .br { grid-area: 3 / 3; }
-.gold-button {
-  display: inline-flex;
-  justify-content: center;
-  align-items: center;
-  gap: 1.5rem;
-  min-height: 3.15rem;
-  min-width: min(100%, 16rem);
-  max-width: 100%;
-  padding: 0.65rem 1.4rem;
-  border: 4px double #80602c;
-  border-radius: 0;
-  color: #332412;
-  background: linear-gradient(125deg, #efda8c, #dfc366 65%, #cda94d);
-  box-shadow: inset 0 0 0 1px #f6e49d, 0 3px 7px #0004;
-  font-size: 1.1rem;
-  font-weight: bold;
-  font-variant: small-caps;
-  line-height: 1.3;
-  letter-spacing: 0.045em;
-  text-decoration: none;
-  transition: background 150ms, box-shadow 150ms;
-}
-.gold-button:hover:not(:disabled) { background: #f3d884; box-shadow: inset 0 0 0 1px #fff0b8, 0 3px 16px #e5c87e24; }
-.gold-button:active:not(:disabled) { transform: translateY(1px); }
-.gold-button > span { font-size: 1.6rem; font-weight: normal; line-height: 0.6; }
-.quiet-note { margin: 0.7rem 0 0; color: var(--muted); font-size: 0.875rem; }
-.result { margin-top: -0.15rem; }
-.result .eyebrow { font-size: 0.875rem; }
-.result h2 { margin: 0.1rem 0 0.35rem; color: #f4e5bc; font-size: 1.9rem; font-weight: normal; font-variant: small-caps; line-height: 1.3; }
-.result-description { margin: 0 auto 1.25rem; max-width: 32rem; color: #dacdad; }
-.text-button { display: block; margin: 0.65rem auto 0; min-height: 2.75rem; padding: 0.5rem 1rem; color: #cabb99; border: 0; background: transparent; font-size: 0.875rem; text-decoration: underline; text-underline-offset: 4px; }
-.text-button:hover { color: #f3e4bb; }
-.manual-route { max-width: 30rem; margin: 1rem auto 0; padding: 0.8rem 1rem; color: #f4e3b5; border: 1px solid #907746; background: #263c4d; }
-.route-key { display: flex; justify-content: center; align-items: center; gap: 1.5rem; margin-top: 1.1rem; padding-top: 1rem; border-top: 1px solid #a788424d; color: #b5ad98; }
-.route-key p { flex: 1; max-width: 12rem; margin: 0; padding: 0.3rem; font-size: 0.875rem; }
-.route-numbers { display: block; color: #d9be77; font-size: 1rem; letter-spacing: 0.1em; margin-bottom: 0.12rem; }
-.key-divider { color: #ac8b4b; font-size: 0.875rem; }
-.route-key .selected { color: #f9ebc7; background: #d9bd6612; box-shadow: inset 0 -2px #d9bd66; }
-.panel-footer { padding: 0.7rem; border-top: 4px double #b18b43; color: #e7d39b; background: #6f1815; font-size: 0.875rem; }
-.return-link { display: inline-block; margin-top: 1rem; padding: 0.6rem; font-size: 0.9375rem; text-decoration: none; }
-.return-link:hover { text-decoration: underline; }
-.site-note { margin: 1rem 0 0; color: #b0a58c; font-size: 0.8125rem; }
-.error-note { margin: 1rem 0; padding: 0.75rem; border: 1px solid #c99170; color: #f2c7a8; }
-@media (max-width: 480px) {
-  body { padding: 1.1rem 0.7rem; }
-  .book-name { font-size: 0.875rem; letter-spacing: 0.06em; }
-  .fate-heading { padding: 1rem 0.7rem; }
-  .fate-body { padding: 1.2rem 0.8rem 1rem; }
-  .dice-stage { height: 10rem; }
-  .route-key { gap: 0.35rem; }
-  .route-numbers { font-size: 0.9375rem; letter-spacing: 0.025em; }
-  .gold-button { width: 100%; padding-right: 0.7rem; padding-left: 0.7rem; gap: 0.7rem; }
-  .nameplate { font-size: 0.75rem; letter-spacing: 0.04em; }
-  .panel-footer { font-size: 0.8125rem; }
-}
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
-}
+@media(max-height:650px){body{padding-block:12px}.stage{height:168px}.rubric{padding-block:14px}.board{padding-block:10px}.key{margin-top:0;padding-top:6px}h1{font-size:clamp(1.65rem,6.3vw,2.25rem)}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
-  <main class="chronicle">
-    <p class="book-name">Mezi přísahou a srdcem</p>
-
-    <section class="fate-panel" aria-labelledby="page-title">
-      <div class="nameplate" aria-hidden="true">
-        <span>Jan Ptáček</span>
-        <span>Jindřich</span>
-      </div>
-
-      <header class="fate-heading">
-        <p class="ornament" aria-hidden="true">✦ &nbsp; ❧ &nbsp; ✦</p>
-        <p class="eyebrow">Rozmar sudby</p>
-        <h1 id="page-title">Kostky jsou vrženy</h1>
-        <p id="scene-question">Ne všechno mají Jan s Jindrou ve svých rukou.</p>
-      </header>
-
-      <div class="fate-body">
-        <p class="instruction" id="instruction">Hoď kostkou a odhal další cestu.</p>
-
-        <div class="dice-stage" aria-hidden="true">
-          <div class="dice-shadow"></div>
-          <div class="dice-perspective">
-            <div class="die" id="die">
-              <div class="die-face face-1"><i class="pip c"></i></div>
-              <div class="die-face face-2"><i class="pip tl"></i><i class="pip br"></i></div>
-              <div class="die-face face-3"><i class="pip tl"></i><i class="pip c"></i><i class="pip br"></i></div>
-              <div class="die-face face-4"><i class="pip tl"></i><i class="pip tr"></i><i class="pip bl"></i><i class="pip br"></i></div>
-              <div class="die-face face-5"><i class="pip tl"></i><i class="pip tr"></i><i class="pip c"></i><i class="pip bl"></i><i class="pip br"></i></div>
-              <div class="die-face face-6"><i class="pip tl"></i><i class="pip tr"></i><i class="pip ml"></i><i class="pip mr"></i><i class="pip bl"></i><i class="pip br"></i></div>
-            </div>
-          </div>
-        </div>
-
-        <div class="roll-actions" id="roll-actions">
-          <button class="gold-button" id="roll-button" type="button" disabled>Hodit kostkou <span aria-hidden="true">›</span></button>
-          <p class="quiet-note" id="roll-note">Jeden hod. Dvě možné cesty.</p>
-        </div>
-
-        <div class="result" id="result" hidden>
-          <div class="result-announcement" role="status" aria-live="polite" aria-atomic="true">
-            <p class="eyebrow" id="result-number"></p>
-            <h2 id="result-parity"></h2>
-            <p class="result-description" id="result-description"></p>
-          </div>
-          <a class="gold-button" id="continue-link" hidden>Pokračovat v příběhu <span aria-hidden="true">›</span></a>
-          <p class="manual-route" id="manual-route" hidden></p>
-          <button class="text-button" id="reroll-button" type="button">Hodit znovu</button>
-        </div>
-
-        <p class="error-note" id="error-note" role="alert" hidden></p>
-        <noscript><p class="error-note">Pro hod kostkou zapni JavaScript. Můžeš také hodit vlastní šestistěnnou kostkou a v povídce pokračovat podle lichého nebo sudého čísla.</p></noscript>
-
-        <div class="route-key" aria-label="Možné výsledky hodu">
-          <p id="odd-key"><span class="route-numbers">I · III · V</span><span>Lichá cesta</span></p>
-          <span class="key-divider" aria-hidden="true">✦</span>
-          <p id="even-key"><span class="route-numbers">II · IV · VI</span><span>Sudá cesta</span></p>
-        </div>
-      </div>
-
-      <footer class="panel-footer">✦ &nbsp; Co padne, otevře další list. &nbsp; ✦</footer>
-    </section>
-    <a class="return-link" id="return-link" hidden>‹ &nbsp; Zpět k rozcestí</a>
-  </main>
-
-<!-- N A S T A V E N Í — zde doplň odkazy na skutečné kapitoly. -->
-<script>
-/* NASTAVENÍ ROZCESTÍ — texty a odkazy měň jen v tomto souboru. */
-window.KCD_NASTAVENI = {
-  otazka: "Ne všechno mají Jan s Jindrou ve svých rukou.",
-
-  /* Odkaz na kapitolu, ze které čtenář přišel. Prázdný = bez tlačítka zpět. */
-  zpet: "",
-
-  licha: {
-    /* Sem vlož celý odkaz https://archiveofourown.org/works/.../chapters/... */
-    odkaz: "",
-    popis: "Někdo zaklepe na dveře.",
-    kapitola: "Zaklepání"
-  },
-
-  suda: {
-    odkaz: "",
-    popis: "Noc zůstane jen jejich.",
-    kapitola: "Jen jejich noc"
-  }
-};
-
-</script>
+<svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<pattern id="damask" width="56" height="70" patternUnits="userSpaceOnUse">
+ <g stroke="currentColor" fill="none" stroke-width=".8"><path d="M28 0C27 24 56 18 56 35C56 52 27 46 28 70C29 46 0 52 0 35C0 18 29 24 28 0Z"/><path d="M28 18Q17 31 28 50Q39 31 28 18ZM13 34Q25 37 28 50Q31 37 43 34Q41 52 28 50Q15 52 13 34Z"/></g>
+</pattern>
+<g id="vine" fill="currentColor">
+  <path d="M0 16Q25 18 48 10C59 6 76 9 81 15Q71 9 68 13Q75 16 81 15Q72 20 61 14C52 8 50 12 43 14Q68 11 67 22Q57 16 51 18Q39 21 26 17Z"/>
+  <path d="M39 14Q53 -1 61 7Q48 5 39 14M20 17Q30 28 39 23Q33 24 28 18M8 16Q19 11 27 13Q21 6 13 12Z"/>
+  <path d="M75 15Q82 17 94 15L88 12L93 9L101 15L93 21L88 18L94 15" />
+</g>
+<g id="star" fill="currentColor"><path d="M0-10Q1-1 7 0Q1 1 0 10Q-1 1-7 0Q-1-1 0-10Z"/></g>
+<g id="corner" fill="currentColor">
+ <path d="M0 0H44L33 4H4V33L0 44Z"/><path d="M8 8L24 11L16 16L11 24Z"/><path d="M31 8Q18 22 8 31Q25 26 31 8Z" opacity=".8"/>
+</g>
+</defs>
+</svg>
+<main class="chronicle">
+ <section class="frame" aria-labelledby="heading">
+  <div class="page">
+   <header class="rubric">
+    <svg class="pattern" aria-hidden="true"><rect width="100%" height="100%" fill="url(#damask)"/></svg>
+    <div class="eyebrow"><svg viewBox="0 0 102 30" aria-hidden="true"><use href="#vine"/></svg>Rozmar sudby<svg viewBox="0 0 102 30" aria-hidden="true"><use href="#vine"/></svg></div>
+    <h1 id="heading">Kostky jsou vrženy</h1>
+   </header>
+   <div class="board">
+    <p id="message" aria-live="polite" aria-atomic="true">Ne všechno mají Jan s Jindrou ve svých rukou.</p>
+    <div class="stage" aria-hidden="true">
+     <svg class="compass" viewBox="-220 -135 440 270"><g fill="none" stroke="currentColor"><circle r="117" opacity="0.26" stroke-width="0.7"/><circle r="111" opacity="0.48" stroke-width="0.8"/><circle r="106" opacity="0.22" stroke-width="0.55"/><circle r="91" opacity="0.45" stroke-width="0.6"/><circle r="87" opacity="0.22" stroke-width="0.7"/><circle r="70" opacity="0.19" stroke-width="0.4"/><circle r="102" stroke-dasharray=".65 3.8" opacity=".58" stroke-width="3"/><g transform="rotate(0.0)"><path d="M-10-60L0-123 10-60" stroke-width=".8" opacity=".43"/><path d="M-10-60L0-123V-60Z" stroke="none" fill="currentColor" opacity=".16"/><circle cy="-96" r="1.25" fill="currentColor" opacity=".64"/></g><g transform="rotate(22.5)"><path d="M-10-60L0-89 10-60" stroke-width=".8" opacity=".43"/><path d="M-10-60L0-89V-60Z" stroke="none" fill="currentColor" opacity=".16"/><circle cy="-96" r="1.25" fill="currentColor" opacity=".64"/></g><g transform="rotate(45.0)"><path d="M-10-60L0-109 10-60" stroke-width=".8" opacity=".43"/><path d="M-10-60L0-109V-60Z" stroke="none" fill="currentColor" opacity=".16"/><circle cy="-96" r="1.25" fill="currentColor" opacity=".64"/></g><g transform="rotate(67.5)"><path d="M-10-60L0-89 10-60" stroke-width=".8" opacity=".43"/><path d="M-10-60L0-89V-60Z" stroke="none" fill="currentColor" opacity=".16"/><circle cy="-96" r="1.25" fill="currentColor" opacity=".64"/></g><g transform="rotate(90.0)"><path d="M-10-60L0-123 10-60" stroke-width=".8" opacity=".43"/><path d="M-10-60L0-123V-60Z" stroke="none" fill="currentColor" opacity=".16"/><circle cy="-96" r="1.25" fill="currentColor" opacity=".64"/></g><g transform="rotate(112.5)"><path d="M-10-60L0-89 10-60" stroke-width=".8" opacity=".43"/><path d="M-10-60L0-89V-60Z" stroke="none" fill="currentColor" opacity=".16"/><circle cy="-96" r="1.25" fill="currentColor" opacity=".64"/></g><g transform="rotate(135.0)"><path d="M-10-60L0-109 10-60" stroke-width=".8" opacity=".43"/><path d="M-10-60L0-109V-60Z" stroke="none" fill="currentColor" opacity=".16"/><circle cy="-96" r="1.25" fill="currentColor" opacity=".64"/></g><g transform="rotate(157.5)"><path d="M-10-60L0-89 10-60" stroke-width=".8" opacity=".43"/><path d="M-10-60L0-89V-60Z" stroke="none" fill="currentColor" opacity=".16"/><circle cy="-96" r="1.25" fill="currentColor" opacity=".64"/></g><g transform="rotate(180.0)"><path d="M-10-60L0-123 10-60" stroke-width=".8" opacity=".43"/><path d="M-10-60L0-123V-60Z" stroke="none" fill="currentColor" opacity=".16"/><circle cy="-96" r="1.25" fill="currentColor" opacity=".64"/></g><g transform="rotate(202.5)"><path d="M-10-60L0-89 10-60" stroke-width=".8" opacity=".43"/><path d="M-10-60L0-89V-60Z" stroke="none" fill="currentColor" opacity=".16"/><circle cy="-96" r="1.25" fill="currentColor" opacity=".64"/></g><g transform="rotate(225.0)"><path d="M-10-60L0-109 10-60" stroke-width=".8" opacity=".43"/><path d="M-10-60L0-109V-60Z" stroke="none" fill="currentColor" opacity=".16"/><circle cy="-96" r="1.25" fill="currentColor" opacity=".64"/></g><g transform="rotate(247.5)"><path d="M-10-60L0-89 10-60" stroke-width=".8" opacity=".43"/><path d="M-10-60L0-89V-60Z" stroke="none" fill="currentColor" opacity=".16"/><circle cy="-96" r="1.25" fill="currentColor" opacity=".64"/></g><g transform="rotate(270.0)"><path d="M-10-60L0-123 10-60" stroke-width=".8" opacity=".43"/><path d="M-10-60L0-123V-60Z" stroke="none" fill="currentColor" opacity=".16"/><circle cy="-96" r="1.25" fill="currentColor" opacity=".64"/></g><g transform="rotate(292.5)"><path d="M-10-60L0-89 10-60" stroke-width=".8" opacity=".43"/><path d="M-10-60L0-89V-60Z" stroke="none" fill="currentColor" opacity=".16"/><circle cy="-96" r="1.25" fill="currentColor" opacity=".64"/></g><g transform="rotate(315.0)"><path d="M-10-60L0-109 10-60" stroke-width=".8" opacity=".43"/><path d="M-10-60L0-109V-60Z" stroke="none" fill="currentColor" opacity=".16"/><circle cy="-96" r="1.25" fill="currentColor" opacity=".64"/></g><g transform="rotate(337.5)"><path d="M-10-60L0-89 10-60" stroke-width=".8" opacity=".43"/><path d="M-10-60L0-89V-60Z" stroke="none" fill="currentColor" opacity=".16"/><circle cy="-96" r="1.25" fill="currentColor" opacity=".64"/></g><g transform="rotate(0)" fill="currentColor"><path d="M-4-118L0-128L4-118L0-110Z" stroke-width=".45" opacity=".8"/></g><g transform="rotate(90)" fill="currentColor"><path d="M-4-118L0-128L4-118L0-110Z" stroke-width=".45" opacity=".8"/></g><g transform="rotate(180)" fill="currentColor"><path d="M-4-118L0-128L4-118L0-110Z" stroke-width=".45" opacity=".8"/></g><g transform="rotate(270)" fill="currentColor"><path d="M-4-118L0-128L4-118L0-110Z" stroke-width=".45" opacity=".8"/></g><g transform="scale(-1,1)"><path d="M132 0H212M137-3H165M137 3H165" stroke-width=".8" opacity=".5"/><g stroke="none"><use href="#star" x="146"/><use href="#star" transform="translate(197,0) scale(.5)"/><use href="#star" transform="translate(147,-60) scale(.55)" opacity=".6"/><use href="#star" transform="translate(130,53) scale(.4)" opacity=".6"/><use href="#star" transform="translate(174,35) scale(.33)" opacity=".48"/></g></g><g transform="scale(1,1)"><path d="M132 0H212M137-3H165M137 3H165" stroke-width=".8" opacity=".5"/><g stroke="none"><use href="#star" x="146"/><use href="#star" transform="translate(197,0) scale(.5)"/><use href="#star" transform="translate(147,-60) scale(.55)" opacity=".6"/><use href="#star" transform="translate(130,53) scale(.4)" opacity=".6"/><use href="#star" transform="translate(174,35) scale(.33)" opacity=".48"/></g></g></g></svg>
+     <canvas id="cube" width="900" height="600"></canvas>
+     <div id="fallback" hidden>⚄</div>
+    </div>
+    <div class="action">
+     <button class="gold" type="button" id="roll" disabled>Hodit kostkou</button>
+     <a class="gold" id="go" hidden>Pokračovat v příběhu <span aria-hidden="true">›</span></a>
+     <p id="missing" hidden>Odkaz na pokračování zatím není doplněný.</p>
+     <p id="note">Jeden hod. Dvě možné cesty.</p>
+     <button type="button" class="again" id="again" hidden>Hodit znovu</button>
+    </div>
+    <div class="key" aria-label="Možné výsledky">
+     <div id="odd" class="pair"><b>I · III · V</b><span>Lichá cesta</span></div>
+     <svg viewBox="-9 -11 18 22" aria-hidden="true"><use href="#star"/></svg>
+     <div id="even" class="pair"><b>II · IV · VI</b><span>Sudá cesta</span></div>
+    </div>
+    <noscript><p>Zapni JavaScript nebo hoď vlastní kostkou a v povídce pokračuj podle lichého či sudého výsledku.</p></noscript>
+   </div>
+  </div>
+  <svg class="detail" aria-hidden="true" viewBox="0 0 46 46"><use href="#corner"/></svg>
+  <svg class="detail tr" aria-hidden="true" viewBox="0 0 46 46"><use href="#corner"/></svg>
+  <svg class="detail bl" aria-hidden="true" viewBox="0 0 46 46"><use href="#corner"/></svg>
+  <svg class="detail br" aria-hidden="true" viewBox="0 0 46 46"><use href="#corner"/></svg>
+ </section>
+ <a id="back" hidden>‹ &nbsp; Zpět k rozcestí</a>
+</main>
 <script>
 /* Samostatná logika hodu. Šest stejně pravděpodobných výsledků. */
 (function (root) {
@@ -286,8 +156,9 @@ window.KCD_NASTAVENI = {
     if (typeof value !== "string" || !value.trim()) return null;
     try {
       const url = new URL(value.trim());
-      if (url.protocol !== "https:" || url.hostname !== "archiveofourown.org" || url.port || url.username || url.password) return null;
+      if (url.protocol !== "https:" || !["archiveofourown.org","www.archiveofourown.org"].includes(url.hostname) || url.port || url.username || url.password) return null;
       if (!/^\/works\/\d+\/chapters\/\d+\/?$/.test(url.pathname)) return null;
+      url.hostname="archiveofourown.org";
       return url.href;
     } catch { return null; }
   }
@@ -296,118 +167,164 @@ window.KCD_NASTAVENI = {
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.KCD_KOSTKA = api;
 })(typeof globalThis !== "undefined" ? globalThis : window);
-
-</script>
-<script>
-(function () {
-  "use strict";
-  const settings = window.KCD_NASTAVENI;
-  const engine = window.KCD_KOSTKA;
-  const die = document.getElementById("die");
-  const rollButton = document.getElementById("roll-button");
-  const rerollButton = document.getElementById("reroll-button");
-  const instruction = document.getElementById("instruction");
-  const result = document.getElementById("result");
-  const continueLink = document.getElementById("continue-link");
-  const manualRoute = document.getElementById("manual-route");
-  const errorNote = document.getElementById("error-note");
-  const rollActions = document.getElementById("roll-actions");
-  const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
-  const roman = ["", "I", "II", "III", "IV", "V", "VI"];
-  const orientations = { 1: [0, 0], 2: [0, -90], 3: [-90, 0], 4: [90, 0], 5: [0, 90], 6: [0, 180] };
-  let rolling = false;
-  let lastResult = null;
-  let currentTransform = "rotateX(-19deg) rotateY(-28deg) rotateZ(-5deg)";
-
-  if (!settings || !engine || !settings.licha || !settings.suda) {
-    errorNote.textContent = "Rozcestí se nepodařilo načíst. Obnov stránku, nebo hoď vlastní kostkou a pokračuj podle výsledku v povídce.";
-    errorNote.hidden = false;
-    return;
+/* Vlastní prostorová kostka. Ve výsledné poloze je k čtenáři natočena vždy právě jedna stěna. */
+function makeDie(canvas,placeholder){
+  let ctx;
+  try { ctx=canvas.getContext("2d"); } catch {}
+  if(!ctx){ placeholder.hidden=false;return {show(n){placeholder.textContent=String.fromCodePoint(0x267F+(n||5))},toss(n){this.show(n)}} }
+  const PI=Math.PI,rad=PI/180,unit=58;
+  const faces=[
+    [5,[1,0,0],[0,1,0],[0,0,1]],
+    [2,[-1,0,0],[0,1,0],[0,0,-1]],
+    [3,[0,0,-1],[0,1,0],[1,0,0]],
+    [4,[0,0,1],[0,1,0],[-1,0,0]],
+    [1,[1,0,0],[0,0,1],[0,-1,0]],
+    [6,[1,0,0],[0,0,-1],[0,1,0]]
+  ];
+  const angles=[null,[-90,0,0],[0,180,0],[0,-90,0],[0,90,0],[0,0,0],[90,0,0]];
+  const spots=[[],[[0,0]],[[-1,-1],[1,1]],[[-1,-1],[0,0],[1,1]],[[-1,-1],[-1,1],[1,-1],[1,1]],[[-1,-1],[-1,1],[1,-1],[1,1],[0,0]],[[-1,-1],[-1,0],[-1,1],[1,-1],[1,0],[1,1]]];
+  function rect(r,b){
+    ctx.beginPath();ctx.moveTo(-r+b,-r);ctx.arcTo(r,-r,r,r,b);ctx.arcTo(r,r,-r,r,b);ctx.arcTo(-r,r,-r,-r,b);ctx.arcTo(-r,-r,r,-r,b);ctx.closePath();
   }
-
-  document.getElementById("scene-question").textContent = settings.otazka;
-  const returnUrl = engine.ao3Odkaz(settings.zpet);
-  if (returnUrl) {
-    const returnLink = document.getElementById("return-link");
-    returnLink.href = returnUrl;
-    returnLink.hidden = false;
-  }
-
-  function showResult(number) {
-    const branch = engine.vetev(number);
-    const route = settings[branch];
-    const url = engine.ao3Odkaz(route.odkaz);
-    document.getElementById("result-number").textContent = "Padlo " + roman[number] + " · " + number;
-    document.getElementById("result-parity").textContent = branch === "licha" ? "Liché číslo" : "Sudé číslo";
-    document.getElementById("result-description").textContent = route.popis;
-    instruction.textContent = "Sudba promluvila.";
-    document.getElementById("odd-key").classList.toggle("selected", branch === "licha");
-    document.getElementById("even-key").classList.toggle("selected", branch === "suda");
-    continueLink.removeAttribute("href");
-    continueLink.hidden = !url;
-    manualRoute.hidden = Boolean(url);
-    if (url) {
-      continueLink.href = url;
-      continueLink.textContent = "Pokračovat: " + route.kapitola + " ›";
-    } else {
-      const parity = branch === "licha" ? "lichou" : "sudou";
-      manualRoute.textContent = "V povídce pokračuj kapitolou „" + route.kapitola + "“ pro " + parity + " cestu. Přímý odkaz zatím není doplněný.";
+  function disk(x,y,r,fill){ctx.beginPath();ctx.arc(x,y,r,0,2*PI);ctx.fillStyle=fill;ctx.fill()}
+  function gem(x,y,r,fill){ctx.beginPath();ctx.moveTo(x,y-r);ctx.lineTo(x+r*.75,y);ctx.lineTo(x,y+r);ctx.lineTo(x-r*.75,y);ctx.fillStyle=fill;ctx.fill()}
+  function surface(num,shade){
+    const g=ctx.createLinearGradient(-1,-1,.6,1);
+    g.addColorStop(0,"#fff9e0");g.addColorStop(.33,"#feeed0");g.addColorStop(.9,"#ecd5a6");g.addColorStop(1,"#d4ad6d");
+    rect(.994,.18); ctx.fillStyle=g;ctx.fill();ctx.strokeStyle="#b38845";ctx.lineWidth=.024;ctx.stroke();
+    ctx.save();ctx.clip();
+    for(let i=0;i<38;i++){
+      const y=Math.sin(i*53+num)*1.1;
+      ctx.beginPath();ctx.moveTo(-1,y);ctx.quadraticCurveTo(.12,y-.04*Math.cos(i),1,y+.036);ctx.strokeStyle=i%2?"rgba(167,112,38,.065)":"rgba(255,255,255,.23)";ctx.lineWidth=.009;ctx.stroke();
     }
-    rollActions.hidden = true;
-    result.hidden = false;
-    rerollButton.disabled = false;
-    lastResult = { cislo: number, vetev: branch, odkaz: url };
+    rect(.94,.145);ctx.strokeStyle="#fffbe4";ctx.lineWidth=.035;ctx.stroke();
+    rect(.866,.135);ctx.strokeStyle="#b98f54";ctx.lineWidth=.013;ctx.stroke();
+    for(let side of [-1,1]){gem(0,side*.86,.065,"#ad7e3b");gem(side*.86,0,.065,"#ad7e3b")}
+    if(num===1){
+      for(let i=0;i<16;i++){ctx.save();ctx.rotate(i*PI/8);gem(0,.465,i%2 ? .089 : .168,"#b58a4b");ctx.restore()}
+    }
+    for(const [a,b] of spots[num]){
+      const x=a*.538,y=b*.538,r=num===1 ? .231 : .146;
+      disk(x,y+.018,r+.027,"#fff7da");disk(x,y-.009,r+.018,"#a47b40");
+      const p=ctx.createRadialGradient(x+r*.25,y+r*.48,.012,x,y,r*1.1);
+      p.addColorStop(0,"#b3462d");p.addColorStop(.58,"#7f2319");p.addColorStop(1,"#351512");disk(x,y,r,p);
+      ctx.beginPath();ctx.arc(x,y,r*.84,.44,2.1);ctx.lineWidth=.013;ctx.strokeStyle="#e08a5e";ctx.stroke();
+    }
+    ctx.fillStyle='rgba(69,34,8,'+shade+')';ctx.fillRect(-1,-1,2,2);
+    ctx.restore();
   }
-
-  async function roll() {
-    if (rolling) return { stav: "probiha" };
-    rolling = true;
-    rollButton.disabled = true;
-    rerollButton.disabled = true;
-    errorNote.hidden = true;
-    result.hidden = true;
-    rollActions.hidden = false;
-    rollButton.textContent = "Kostka se kutálí…";
-    instruction.textContent = "Nech ji dopadnout.";
-    document.getElementById("odd-key").classList.remove("selected");
-    document.getElementById("even-key").classList.remove("selected");
-
-    try {
-      const number = engine.hod(window.crypto);
-      const [x, y] = orientations[number];
-      /* Po animaci směřuje příslušná stěna přímo k čtenáři. */
-      const finalTransform = `rotateX(${x}deg) rotateY(${y}deg) rotateZ(0deg)`;
-      if (!motionQuery.matches && typeof die.animate === "function") {
-        const animation = die.animate([
-          { transform: currentTransform, offset: 0 },
-          { transform: "translateY(-35px) rotateX(220deg) rotateY(170deg) rotateZ(40deg)", offset: 0.32 },
-          { transform: "translateY(-10px) rotateX(570deg) rotateY(420deg) rotateZ(-15deg)", offset: 0.7 },
-          { transform: `rotateX(${720 + x}deg) rotateY(${720 + y}deg) rotateZ(0deg)`, offset: 1 }
-        ], { duration: 1800, easing: "cubic-bezier(.2,.65,.3,1)" });
-        const reduceMotion = () => { if (motionQuery.matches) animation.finish(); };
-        motionQuery.addEventListener("change", reduceMotion);
-        try { await animation.finished; } finally { motionQuery.removeEventListener("change", reduceMotion); }
+  function outline(coords){
+    const points=coords.sort((a,b)=>a[0]-b[0]||a[1]-b[1]);
+    const part=pts=>{const h=[];for(const p of pts){while(h.length>1){let a=h[h.length-2],b=h[h.length-1];if((b[0]-a[0])*(p[1]-a[1])>(b[1]-a[1])*(p[0]-a[0]))break;h.pop()}h.push(p)}return h.slice(0,-1)};
+    const hull=part(points).concat(part([...points].reverse()));
+    ctx.beginPath();hull.forEach(([x,y],j)=>j?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.closePath();
+    ctx.lineJoin='round';ctx.lineWidth=.31;ctx.fillStyle=ctx.strokeStyle='#c59758';ctx.fill();ctx.stroke();
+  }
+  let current=[-24,-31,-7];
+  function frame([ax,ay,az],dx=0,lift=0){
+    const sx=Math.sin(ax*rad),cx=Math.cos(ax*rad),sy=Math.sin(ay*rad),cy=Math.cos(ay*rad),sz=Math.sin(az*rad),cz=Math.cos(az*rad);
+    function rot([x,y,z]){
+      const u=x*cy+z*sy,v=z*cy-x*sy,w=y*cx-v*sx;
+      return [u*cz-w*sz,u*sz+w*cz,y*sx+v*cx];
+    }
+    ctx.setTransform(2,0,0,2,0,0);ctx.clearRect(0,0,450,300);
+    ctx.save();ctx.translate(225+dx*.7,223);ctx.scale(1.05+lift*.004,.23+lift*.002);
+    const shadow=ctx.createRadialGradient(0,0,0,0,0,98);shadow.addColorStop(0,'rgba(0,6,12,.8)');shadow.addColorStop(.66,'rgba(0,6,12,.34)');shadow.addColorStop(1,'rgba(0,6,12,0)');
+    ctx.globalAlpha=1-lift*.012;disk(0,0,98,shadow);ctx.restore();
+    const corners=[];let bottom=0;
+    for(let i=0;i<8;i++){const xyz=rot([(i&1) ? .85 : -.85, (i&2) ? .85 : -.85, (i&4) ? .85 : -.85]);bottom=Math.max(bottom,xyz[1]+.15);corners.push(xyz)}
+    ctx.save();ctx.translate(225+dx,144-lift+(bottom<1.12?(1.12-bottom)*27:0));ctx.scale(unit,unit);outline(corners);
+    const sides=faces.map(([n,u,v,w])=>[n,rot(u),rot(v),rot(w)]).filter(s=>s[3][2]>.0001).sort((a,b)=>a[3][2]-b[3][2]);
+    for(const [n,u,v,w] of sides){
+      ctx.save();ctx.transform(u[0],u[1],v[0],v[1],w[0],w[1]);
+      surface(n,Math.max(0,Math.min(.5,.23+.24*w[0]+.31*w[1]-.21*w[2])));
+      ctx.restore()
+    }
+    ctx.restore();
+  }
+  function show(n){
+    current=n?angles[n]:[-24,-31,-7];
+    frame(current);
+  }
+  function toss(n){
+    if(window.matchMedia?.('(prefers-reduced-motion: reduce)').matches||!window.requestAnimationFrame){show(n);return Promise.resolve()}
+    const from=current.slice(),to=angles[n],dir=Math.random()<.5?-1:1;
+    return new Promise(resolve=>{
+      const start=performance.now();
+      let done=false;
+      function settle(){
+        if(done)return;
+        done=true;clearTimeout(timer);show(n);resolve();
       }
-      die.style.transform = finalTransform;
-      currentTransform = finalTransform;
-      showResult(number);
-      return { stav: "hotovo", ...lastResult };
-    } catch {
-      errorNote.textContent = "Hod se nepodařil. Zkus to znovu, nebo hoď vlastní šestistěnnou kostkou a pokračuj podle výsledku v povídce.";
-      errorNote.hidden = false;
-      instruction.textContent = "Zkus svěřit další krok kostce.";
-      return { stav: "chyba" };
-    } finally {
-      rolling = false;
-      rollButton.disabled = false;
-      rollButton.innerHTML = 'Hodit kostkou <span aria-hidden="true">›</span>';
-    }
+      const timer=setTimeout(settle,1750);
+      function tick(time){
+        if(done)return;
+        const t=Math.max(0,(time-start)/1370);
+        if(t>=1){settle();return}
+        let section=t<.57?[0,.57,45]:t<.84?[.57,.84,17]:[.84,1,5];
+        let f=(t-section[0])/(section[1]-section[0]),lift=4*section[2]*f*(1-f);
+        const q=1-Math.pow(1-t,1.58);
+        const anglesNow=from.map((a,i)=>a+(to[i]+[720,dir*720,dir*360][i]-a)*q);
+        try{frame(anglesNow,dir*56*Math.sin(2*PI*t)*(1-t),lift)}catch{settle();return}
+        requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+    })
   }
-
-  rollButton.disabled = false;
-  rollButton.addEventListener("click", roll);
-  rerollButton.addEventListener("click", roll);
-
+  show(0);
+  return {show,toss}
+}
+(function(){
+  "use strict";
+  const by=id=>document.getElementById(id);
+  const engine=window.KCD_KOSTKA;
+  const settings=JSON.parse(by("odkazy").textContent);
+  const die=makeDie(by("cube"),by("fallback"));
+  const rollButton=by("roll"),again=by("again"),go=by("go"),message=by("message");
+  const back=engine.ao3Odkaz(settings.zpet);
+  if(back){by("back").href=back;by("back").hidden=false}
+  const defaultMessage=message.textContent;
+  let rolling=false;
+  function clean(){
+    go.hidden=true;go.removeAttribute("href");again.hidden=true;
+    by("missing").hidden=true;by("note").hidden=false;by("note").textContent="Jeden hod. Dvě možné cesty.";
+    rollButton.hidden=false;rollButton.disabled=false;rollButton.textContent="Hodit kostkou";
+    message.classList.remove("final");message.textContent=defaultMessage;
+    for(const id of ["odd","even"])by(id).classList.remove("selected");
+  }
+  function showResult(number,focus=false){
+    const branch=engine.vetev(number),odd=branch==="licha";
+    const url=engine.ao3Odkaz(settings[branch]);
+    const names=["","Padla jednička","Padla dvojka","Padla trojka","Padla čtyřka","Padla pětka","Padla šestka"];
+    message.classList.add("final");
+    message.textContent=names[number]+(odd?" · Lichá cesta":" · Sudá cesta");
+    by("odd").classList.toggle("selected",odd);by("even").classList.toggle("selected",!odd);
+    rollButton.hidden=true;by("note").hidden=true;
+    if(url){go.href=url;go.hidden=false}
+    else{go.removeAttribute("href");go.hidden=true}
+    by("missing").hidden=!!url;again.hidden=false;again.disabled=false;
+    if(focus)(url?go:again).focus({preventScroll:true});
+    return {stav:"hotovo",cislo:number,vetev:branch,odkaz:url};
+  }
+  async function roll(){
+    if(rolling)return {stav:"probiha"};
+    rolling=true;const focus=document.activeElement===rollButton||document.activeElement===again;
+    clean();rollButton.disabled=true;again.disabled=true;
+    rollButton.textContent="Kostka se kutálí…";message.textContent="Sudba si dává načas…";by("note").textContent=" ";
+    try{
+      const n=engine.hod(window.crypto);
+      try{await die.toss(n)}catch{die.show(n)}
+      return showResult(n,focus)
+    }catch{
+      clean();message.textContent="Hod se nepodařil. Zkus to znovu.";
+      by("note").textContent="Můžeš také hodit vlastní kostkou.";
+      return {stav:"chyba"}
+    }finally{rolling=false;rollButton.disabled=false;again.disabled=false}
+  }
+  rollButton.disabled=false;
+  rollButton.addEventListener("click",roll);
+  again.addEventListener("click",roll);
+  /* Konec běžného ovládání. */
   /* Stejný hod lze v podporovaném prohlížeči vyvolat i přes WebMCP. */
   if (document.modelContext?.registerTool) {
     try {
@@ -426,8 +343,8 @@ window.KCD_NASTAVENI = {
       })).catch(() => {});
     } catch { /* Běžné ovládání zůstává dostupné. */ }
   }
-})();
 
+})();
 </script>
 </body>
 </html>
